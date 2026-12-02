@@ -72,6 +72,7 @@ composer require --dev justintime50/styles
 - Comments can live for years, make sure they'll age well hundreds of commits later
 - Comments should not be used needlessly and should be used sparingly
 - Don't put ticket or Jira keys in code comments. They belong in the PR title and commits
+- Start comments that flag follow-up work with `TODO:` (eg: `TODO: Remove when X is released`) so they're easy to scan for and tell apart from comments that explain the code
 
 ### Concurrency
 
