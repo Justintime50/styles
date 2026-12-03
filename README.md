@@ -71,6 +71,8 @@ composer require --dev justintime50/styles
 - Comments should explain **why** we did what we did, the code should be self-documenting enough to define the **what**. If we need to define what code does with a comment, the code should probably be refactored
 - Comments can live for years, make sure they'll age well hundreds of commits later
 - Comments should not be used needlessly and should be used sparingly
+- Don't put ticket or Jira keys in code comments. They belong in the PR title and commits
+- Start comments that flag follow-up work with `TODO:` (eg: `TODO: Remove when X is released`) so they're easy to scan for and tell apart from comments that explain the code
 
 ### Concurrency
 
@@ -197,7 +199,7 @@ def is_number_large(my_number, threshold = 100):
 ### Versioning
 
 - Major releases may include breaking changes, they must be documented as such
-- Minor and patch releases must never include breaking changes per semver
+- Minor and patch releases must never include breaking changes per semver. Changing how consumers use a field or API (eg: `bool` to `*bool`) is a breaking change and waits for a major release
 - For unversioned services, discuss any breaking change before making it and lean towards backwards compatibility. Always communicate breaking changes to end-users
 - Keep a CHANGELOG for every project and clearly label breaking entries (eg: `BREAKING:`). Leave a blank line before the previous version's heading
 - Don't pin CI actions or dependencies to commit SHAs. Use version tags or version numbers instead (eg: `actions/checkout@v7`). When a scanner flags unpinned actions, leave those alerts as they are rather than pinning to SHAs to silence them
