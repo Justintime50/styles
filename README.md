@@ -73,6 +73,8 @@ composer require --dev justintime50/styles
 - Comments should not be used needlessly and should be used sparingly
 - Don't put ticket or Jira keys in code comments. They belong in the PR title and commits
 - Start comments that flag follow-up work with `TODO:` (eg: `TODO: Remove when X is released`) so they're easy to scan for and tell apart from comments that explain the code
+- Examples get only the truly necessary comments, and each should read clearly where it sits (eg: "Use the following, or ..." rather than a dangling "Or ..." before the first option)
+- Usage guidance for callers (when or why to call something) belongs in the related docs, not in code comments
 
 ### Concurrency
 
