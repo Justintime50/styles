@@ -49,7 +49,7 @@ composer require --dev justintime50/styles
 - Ensure your code preserves git blame (eg: trailing commas, breaking up lists to different lines)
 - Ensure your code is self documenting (eg: function and variable names give a clear indicator to the reader of what is happening and what it is doing)
 - Ensure your code does not introduce side effects. Functions and classes should do one thing without bleeding into other areas
-- Ensure your change is as small and simple as it can be. Keep the diff focused: don't reformat unrelated code, don't change lockfiles (eg: `packages.lock.json`) unless the change explicitly calls for it, revert formatter churn in unrelated code unless it is explicitly accepted, don't add speculative hardening, and split unrelated changes into their own commits
+- Ensure your change is as small and simple as it can be. Keep the diff focused: don't reformat unrelated code, don't change lockfiles unless the change explicitly calls for it, revert formatter churn in unrelated code unless it is explicitly accepted, don't add speculative hardening, and split unrelated changes into their own commits
 - Ensure you've written the least amount of code that gets the job done. Build for the happy path and only guard against failures that are likely to happen, not every possible edge case
 - Ensure workarounds used only to verify something locally (eg: skipping a step so a check passes) are never committed
 
