@@ -6,13 +6,13 @@
 
 ## Styles
 
-- Don't repeat `&nbsp;` over and over when you want to space something, use a CSS class in a `<span>` to do this instead
-- Avoid using inline CSS styles (use CSS classes and external stylesheets)
-- `<br />` tags should only be contained inside a set of `<p>` tags. CSS classes should be used otherwise to provide vertical spacing
-- Always list the `href/src` first for stylesheets and scripts for easy readability and visual scanning (eg: `<a href="https://example.com" target="_blank">example</a>`)
-- `rel` is required for stylesheets
+- Don't repeat `&nbsp;` to add space. Use a CSS class on a `<span>` instead
+- Avoid inline CSS styles. Use CSS classes and external stylesheets
+- Only put `<br />` tags inside `<p>` tags. Use CSS classes for vertical spacing otherwise
+- List `href/src` first on stylesheets and scripts so they're easy to scan (eg: `<a href="https://example.com" target="_blank">example</a>`)
+- Always set `rel` on stylesheets
 
-The following is a checklist of items that every website should have:
+Every website should have:
 
 - Site must have a Favicon
 - Site must show a well-formed `404 Page` when users visit a page that does not exist

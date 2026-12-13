@@ -8,7 +8,9 @@
 - Always use Conventional Commits (eg: `fix:`, `feat:`, `chore:`) for commit messages and PR titles
 - When a PR title references a ticket, keep the Conventional Commit type first and put the ticket key at the end (eg: `refactor!: upgrade to golangci-lint v2 (ABC-123)`, not `ABC-123: refactor!: ...`)
 - Never merge the default branch into a PR branch to update it. Rebase the PR branch onto the default branch instead, then force-push with lease
-- Keep issues, PR descriptions and comments short. If you can say the same with less, do. Only add detail to explain edge cases or oddities, or context that isn't readily available
+- Script mechanical changes that touch more than 10 files and run the script once instead of hand-editing each file
+- Keep structural moves (renames, reordering) in separate commits from content or logic changes so each is easy to review
+- Keep issues, PR descriptions and comments short. Say it with less when possible, and only add detail to explain edge cases, oddities or context that isn't readily available
 
 ## GitHub
 

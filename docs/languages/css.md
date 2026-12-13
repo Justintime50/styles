@@ -7,6 +7,6 @@
 
 ## Styles
 
-The following is a checklist of items that every website should have:
+Every website should have:
 
 - Site must use a `fallback font` for every font used
