@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.13.1 (2026-12-12)
+
+- Bumps deps
+
 ## v0.13.0 (2026-04-07)
 
 - ESLint v10 support
