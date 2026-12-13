@@ -146,6 +146,20 @@ def is_number_large(my_number, threshold = 100):
 - Never merge the default branch into a PR branch to update it. Rebase the PR branch onto the default branch instead, then force-push with lease
 - Keep issues, PR descriptions and comments short. If you can say the same with less, do. Only add detail to explain edge cases or oddities, or context that isn't readily available
 
+### GitHub
+
+These settings apply to my personal repos and the Shield Management and Golf Rocket orgs. There are exceptions, but the large majority follow the same conventions:
+
+- Use `main` as the default branch
+- Allow squash merges only, and automatically delete head branches after a merge
+- Leave branch protection and rulesets off. This is deliberate and applies to every repo for now
+- Keep pull requests open to everyone, so outside contributions are welcome. Repos meant only for me or with personal authorship (eg: `brain`, `styles`, my profile README) limit pull requests to collaborators only
+- Use the shared [composite-actions](https://github.com/Justintime50/composite-actions) `bootstrap-*` actions and `shell-lint` workflow, pinned to `@v1`, for CI setup and shell linting
+- Default the workflow token (`GITHUB_TOKEN`) to read-only, and don't let it approve pull requests. A workflow that needs write access declares it with a `permissions:` block
+- Turn off Dependabot alerts and security updates
+- Turn on secret scanning and push protection. Private repos on the free plan can't enable them
+- Turn off wikis and projects. Issues are set per repo
+
 ### Meta
 
 - Put all instance variables at the top of your file, don't mix them with public functions
