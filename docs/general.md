@@ -6,28 +6,13 @@
 - Cover code with a unit test (especially to guard against a regression) or test it end to end. Prefer both when that matches the repo's existing test style
 - Write readable code. Other contributors will read it later, maybe years later, and it should still make sense then
 - Make code easy to maintain: easy to extend, configurable when requirements change, and clear enough that someone with no context can pick it up later
+- Preserve git blame (eg: trailing commas, one list item per line)
 - Make code self-documenting: function and variable names tell the reader what is happening
-- Avoid side effects. Functions and classes do one thing without bleeding into other areas
+- Don't introduce side effects. Functions and classes do one thing without bleeding into other areas
 - Keep the change as small and simple as it can be. Keep the diff focused: don't reformat unrelated code, don't change lockfiles unless the change explicitly calls for it, revert formatter churn in unrelated code unless it is explicitly accepted, don't add speculative hardening, and split unrelated changes into their own commits
+- Script mechanical changes that touch more than 10 files and run the script once instead of hand-editing each file
 - Write the least code that gets the job done. Build for the happy path and only guard against failures that are likely to happen, not every possible edge case
 - Never commit workarounds used only to verify something locally (eg: skipping a step so a check passes)
-
-## Principles
-
-- Be consistent. Across projects and within a codebase, if there's one way to do something, use it. If there are several ways to do the same thing, flatten them into one solid, consistent way. Keep a consistent lexicon for names and share it across the company (eg: "fetch", "get" and "retrieve" all mean the same thing, so pick one). This follows the principle of least surprise
-- Aim for brevity and be precise. Don't use a float for currency (use an integer number of cents), don't skip lock or transaction management in concurrent code, etc. "Don't be lazy about the precision of your decision"
-
-## Layout and Formatting
-
-- Keep lines to 120 characters or fewer
-- Use trailing commas where possible so lists can grow while keeping the next diff small and git blame intact
-- Unpack lists so each item is on its own line; don't pack or block pack them. Vertical reads easier than horizontal and preserves git blame
-- Sort lists unless there's an explicit reason not to. Sorted lists keep diffs small and are easier to maintain and search
-- When adding fields, put options-style fields in alphabetical order and append other fields at the end. Don't add blank lines between new and existing fields
-- Put instance variables at the top of the file, not mixed in with public functions
-- Declare "main" functions first in a file so it reads top to bottom as it drills down
-- Keep vertical separation small: define variables and functions close to where they are used, not hundreds of lines apart
-- Put projects in a top-level `src` folder so project config and documents live outside the project folder
 
 ## Architecture
 
@@ -57,8 +42,8 @@
 
 ## Comments
 
-- Use comments sparingly, only when the code can't express the intent on its own
-- Explain **why** in comments; the code should be self-documenting enough to show **what**. If a comment has to explain what the code does, refactor the code
+- Use comments sparingly. Add one when the code can't express the intent on its own
+- Explain **why** in comments; the code should be self-documenting enough to show **what**. If a comment has to explain what the code does, the code probably needs refactoring
 - Write comments that will age well. They can live for years and hundreds of commits
 - Don't put ticket or Jira keys in code comments. They belong in the PR title and commits
 - Start comments that flag follow-up work with `TODO:` (eg: `TODO: Remove when X is released`) so they're easy to scan for and tell apart from comments that explain the code
@@ -104,7 +89,7 @@
 - Lowercase or uppercase and strip whitespace on both strings before comparing them
 - Put the positive logic in the "if" branch of an if/else. Positives are easier to understand than negatives
 - Don't include dead code, such as an if/else branch that's never reached or a try/except block that can never throw
-- Don't commit commented-out code. It never runs, it bloats the software, and anything commented out "for now" is already in git history
+- Don't include commented-out code; remove it. It never runs, it bloats the software, and anything commented out "for now" is already in git history
 
 ### Proper Function Structure
 
@@ -130,11 +115,28 @@ def is_number_large(my_number, threshold = 100):
     return large_number
 ```
 
+## Layout and Formatting
+
+- Keep lines to 120 characters or fewer
+- Use trailing commas where possible so lists can grow while keeping the next diff small and git blame intact
+- Unpack lists so each item is on its own line; don't pack or block pack them. Vertical reads easier than horizontal and preserves git blame
+- Sort lists unless there's an explicit reason not to. Sorted lists keep diffs small and are easier to maintain and search
+- When adding fields, put options-style fields in alphabetical order and append other fields at the end. Don't add blank lines between new and existing fields
+- Put instance variables at the top of the file, not mixed in with public functions
+- Declare "main" functions first in a file so it reads top to bottom as it drills down
+- Keep vertical separation small: define variables and functions close to where they are used, not hundreds of lines apart
+- Put projects in a top-level `src` folder so project config and documents live outside the project folder
+
 ## Naming
 
 - Spell names out instead of abbreviating or being clever. Clever names make code harder to scan for the next engineer
 - Name integers and strings that aren't easily identifiable with constants or variables instead of passing them inline. Do the same for complex expressions and multiple and/or conditions so the name describes the intent (eg: return a descriptive variable instead of directly returning `{k: cls._objects_to_ids(v) for k, v in params.items()}`)
 - Avoid words like `filter` that can mean either "filter out" or "filter in"
+
+## Principles
+
+- Be consistent. Across projects and within a codebase, if there's one way to do something, use it. If there are several ways to do the same thing, flatten them into one solid, consistent way. Keep a consistent lexicon for names and share it across the company (eg: "fetch", "get" and "retrieve" all mean the same thing, so pick one). This follows the principle of least surprise
+- Aim for brevity and be precise. Don't use a float for currency (use an integer number of cents), don't skip lock or transaction management in concurrent code, etc. "Don't be lazy about the precision of your decision"
 
 ## Reviews
 
@@ -159,7 +161,7 @@ def is_number_large(my_number, threshold = 100):
 
 ## Versioning
 
-- Only put breaking changes in major releases, and document them as breaking
+- Major releases may include breaking changes; document them as breaking
 - Never put breaking changes in minor or patch releases, per semver. Changing how consumers use a field or API (eg: `bool` to `*bool`) is a breaking change and waits for a major release
 - For unversioned services, discuss any breaking change before making it and lean towards backwards compatibility. Always communicate breaking changes to end users
 - Don't rename existing `make` or `just` targets, since developers and automation rely on them. What a target does under the hood can change if the end result stays the same. The same goes for function names and other public surfaces

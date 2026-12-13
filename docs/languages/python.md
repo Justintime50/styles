@@ -17,7 +17,7 @@
 - Use `datetime.timedelta` to offset a date so months and years roll over automatically. Don't add `+6` to a date or year, which errors on cases like a month with 35 days
 - Mock an item where it is used, not where it came from
 
-Don't check that a file exists before removing it. If the file is deleted between the check and the removal, it errors:
+Generally, don't check that a file exists before removing it. If the file is deleted between the check and the removal, it errors:
 
 ```python
 # Anti-pattern
@@ -31,7 +31,7 @@ except FileNotFoundError:
     pass
 ```
 
-Unindent error assertions from the `pytest.raises` context manager:
+Unindent assertions from pytest context managers (eg: `pytest.raises`):
 
 ```python
 # This will fail
