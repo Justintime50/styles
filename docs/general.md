@@ -35,7 +35,7 @@
 - SRP: **Single Responsibility Principle**. A class does one thing. A "dashboard" class shouldn't both grab the version number and show stats for the app; break the version data out into its own class
 - OCP: **Open-Closed Principle**. Classes are open to extension but closed to modification
 - DIP: **Dependency Inversion Principle**. Classes depend on abstractions, not concrete details
-- Make methods that need the object's state instance methods. Make general purpose helpers that don't module-level functions, not static or class methods
+- Make methods that need the object's state instance methods. Make general purpose helpers that don't need state module-level functions, not static or class methods
 
 ## Comments
 
