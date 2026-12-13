@@ -23,8 +23,7 @@
 - Objects expose behavior and hide data. Data structures expose data and have no significant behavior
 - Build software as if someone else will use it. Allow configuration, use CLI flags or env vars where possible, document how to use the tool, keep interfaces simple, and make it work for anyone, not just one use case
   - Keep internal variables private so their type or implementation can change freely. Offer stable, consistent interfaces for users to plug into. Not every variable needs a getter and setter
-- Use the Model, View, Controller (MVC) pattern, especially for frontend websites
-- Layer code as Routes -> Views/Actions -> Service -> Repo -> DB
+- Use the Model, View, Controller (MVC) pattern, especially for frontend websites, layered as Routes -> Views/Actions -> Service -> Repo -> DB
 - Validate on both the frontend and the backend. Frontend validation skips the API call when the data is known to be bad, so the payload is only sent once it's valid. Backend validation is the source of truth, since tools like browser developer tools can defeat frontend validation
 - Make destructive commands (eg: cleanup or delete tools) do a dry run by default and require an explicit `-f/--force` flag before deleting anything
 
@@ -34,11 +33,9 @@
 - Name a class for the responsibilities it fulfills
 - Describe a class in 25 words or fewer without "if", "and", "or" or "but". If that's not possible, it probably has too many responsibilities
 - SRP: **Single Responsibility Principle**. A class does one thing. A "dashboard" class shouldn't both grab the version number and show stats for the app; break the version data out into its own class
-- Build programs out of many small classes
 - OCP: **Open-Closed Principle**. Classes are open to extension but closed to modification
 - DIP: **Dependency Inversion Principle**. Classes depend on abstractions, not concrete details
-- Use instance variables to avoid passing large numbers of parameters around. Anything stored on `self` can be referenced from any instance method
-- Keep general purpose static functions out of classes, since they usually aren't coupled to the class
+- Make methods that need the object's state instance methods. Make general purpose helpers that don't module-level functions, not static or class methods
 
 ## Comments
 
@@ -56,7 +53,7 @@
 - Limit access to any data that may be shared across threads
 - Work on copies of data in threads. Editing shared data in threads can lead to deadlocks and sync issues
 - Keep threads as independent as possible
-- Avoid calling more than one method on a shared object
+- In concurrent code, avoid depending on more than one method of a shared object. When that's unavoidable, wrap the calls in one synchronized operation
 - Keep synchronized sections as small as possible
 - Plan graceful shutdown early. It's hard to get right
 - Don't ignore one-off concurrency failures. They usually mean the system isn't built well
@@ -82,7 +79,6 @@
 ## Functions
 
 - Avoid returning null and avoid passing null as a parameter
-- Prefer instance or static methods over class methods
 - Don't use selector or boolean arguments. A function that behaves differently based on a boolean does two things, so its name is misleading. Split it into smaller functions, one per branch
 - Prefer object literals over complex if/else or switch/case statements
 - Use implicit true checks when possible (eg: `if im_awesome:` instead of `if im_awesome is True:`)
@@ -150,7 +146,6 @@ def is_number_large(my_number, threshold = 100):
   - Independent: tests don't depend on running in a specific order or set up conditions for another test
   - Repeatable: tests run in any environment and produce the same output each time
   - Self-validating: tests pass or fail without inspecting logs or comparing files
-  - Timely: write tests shortly before the production code they test
 - Structure unit tests as Build-Operate-Check: build the test data, call the function, then assert the result against an expectation. Don't add extra noise to tests
 - Test a single concept per unit test
 - Mock only when necessary. Mocks don't run real production code

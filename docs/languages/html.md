@@ -9,7 +9,7 @@
 - Don't repeat `&nbsp;` to add space. Use a CSS class on a `<span>` instead
 - Avoid inline CSS styles. Use CSS classes and external stylesheets
 - Only put `<br />` tags inside `<p>` tags. Use CSS classes for vertical spacing otherwise
-- List `href/src` first on stylesheets and scripts so they're easy to scan (eg: `<a href="https://example.com" target="_blank">example</a>`)
+- List `href/src` first on stylesheets and scripts so they're easy to scan (eg: `<link href="/css/style.css" rel="stylesheet">`)
 - Always set `rel` on stylesheets
 
 Every website should have:
