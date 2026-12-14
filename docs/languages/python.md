@@ -4,6 +4,7 @@
 
 - **Coverage:** [pytest-cov](https://github.com/pytest-dev/pytest-cov)
 - **Dependency Management:** [uv](https://github.com/astral-sh/uv)
+- **Docs:** [pdoc](https://github.com/mitmproxy/pdoc)
 - **Linter/Formatter:** [Ruff](https://github.com/astral-sh/ruff)
   - Config file found in this repo: `pyproject.toml`
 - **Security:** [Bandit](https://github.com/PyCQA/bandit)
@@ -20,7 +21,6 @@
 - Lint with `ruff check` and check formatting with `ruff format --check` on both the package and the tests, with import sorting (`extend-select = ["I"]`) on
 - Declare dev tooling in a `dev` optional-dependency group in `pyproject.toml`, pinned to a major or minor (eg: `pytest == 9.*`), and install with `uv venv` plus `uv pip install -e '.[dev]'`
 - Type hint the public API, ship a `py.typed` marker, and run mypy over the package and the tests
-- Measure branch coverage (eg: `--cov-branch`)
 
 Generally, don't check that a file exists before removing it. If the file is deleted between the check and the removal, it errors:
 

@@ -9,6 +9,7 @@
 - When a PR title references a ticket, keep the Conventional Commit type first and put the ticket key at the end (eg: `refactor!: upgrade to golangci-lint v2 (ABC-123)`, not `ABC-123: refactor!: ...`)
 - Never merge the default branch into a PR branch to update it. Rebase the PR branch onto the default branch instead, then force-push with lease
 - Keep structural moves (renames, reordering) in separate commits from content or logic changes so each is easy to review
+- Start `.gitattributes` with `* text=auto` and mark cassettes and generated docs `-diff` and `linguist-generated` so they stay out of diffs and language stats
 - Keep issues, PR descriptions and comments short. Say it with less when possible, and only add detail to explain edge cases, oddities or context that isn't readily available
 
 ## GitHub
@@ -24,11 +25,12 @@ These settings apply to my personal repos and the Shield Management and Golf Roc
 - Turn off Dependabot alerts and security updates
 - Turn on secret scanning and push protection. Private repos on the free plan can't enable them
 - Turn off wikis and projects. Issues are set per repo
+- Give each repo YAML issue forms for bug reports and feature requests (`.github/ISSUE_TEMPLATE/bug_report.yml`, `feature_request.yml`) and a `.github/PULL_REQUEST_TEMPLATE.md` with Description, Testing and Pull Request Type sections
 
 ## CI
 
 - Split CI into a lint job that runs once on the newest language version and a test job that runs across a matrix of every supported version
-- Upload coverage reports only from the default branch (eg: `if: github.ref == 'refs/heads/main'`)
+- Upload coverage reports and deploy docs only from the default branch (eg: `if: github.ref == 'refs/heads/main'`)
 
 ## Releases
 

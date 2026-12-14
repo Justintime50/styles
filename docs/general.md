@@ -27,6 +27,7 @@
 - Validate on both the frontend and the backend. Frontend validation skips the API call when the data is known to be bad, so the payload is only sent once it's valid. Backend validation is the source of truth, since tools like browser developer tools can defeat frontend validation
 - Make destructive commands (eg: cleanup or delete tools) do a dry run by default and require an explicit `-f/--force` flag before deleting anything
 - Keep a library's runtime dependencies to the fewest possible and put all tooling in dev or test dependencies, so consumers don't inherit conflicts
+- Let users of an HTTP client library subscribe to request and response hooks so they can log or inspect traffic without patching the client, and document the hooks in the README
 
 ## Classes
 
@@ -71,11 +72,13 @@
 - Don't enforce hard sentence-length limits; write as clearly as the content needs
 - Don't treat anchor links as a contract. They're generated from headings and change whenever a heading changes
 - Don't list versions that will drift in docs (eg: the Node version a project currently uses in a README). Decision records and comments explaining why a specific version is used can keep their version details
+- Generate API reference docs from docstrings and publish them to GitHub Pages, unless the language's package registry already hosts them (eg: pkg.go.dev)
 
 ## Error Handling
 
 - Let errors bubble up from functions so the calling code decides what to do with them
 - Don't let error handling obscure the logic
+- In an API client, raise one base error type with a subclass per HTTP error status (eg: bad request, unauthorized, not found, rate limit, server error, timeout), an "unknown" subclass for unmapped statuses, and a separate group for errors the library raises itself without a request
 
 ## Functions
 
@@ -137,7 +140,7 @@ def is_number_large(my_number, threshold = 100):
 
 ## Project Tooling
 
-- Put a one-line comment above every just recipe saying what it does
+- Put a one-line comment above every just recipe saying what it does, and a line per parameter for recipes that take arguments (eg: `# tag = The associated tag title of the release`)
 
 ## Reviews
 
@@ -158,7 +161,10 @@ def is_number_large(my_number, threshold = 100):
 - Follow the shape of the existing tests and keep assertions simple. Don't assert response specifics and don't add dedicated tests for each variant of a param
 - Don't add tests for a change that only exposes params, unless precedent in the repo says otherwise
 - Don't add tests for changes that only tweak static data (eg: trimming a list of supported values in a metadata app). Not every incantation of the data needs its own test
+- Keep test fixtures and examples shared across sibling repos in one repo, pull it in as a git submodule, and have the install step initialize it. Tests read fixtures from the submodule instead of copying them
 - Scrub credentials and personal data from cassettes when they're recorded (eg: auth headers, keys, emails and phone numbers, replaced with a placeholder such as `<REDACTED>`), and still read every new or re-recorded cassette before committing it
+- Fail the coverage run when coverage drops below a set threshold. Set it close to current coverage and raise it as coverage grows
+- Measure branch coverage where the coverage tool supports it
 
 ## Versioning
 
@@ -168,4 +174,5 @@ def is_number_large(my_number, threshold = 100):
 - Don't rename existing `make` or `just` targets, since developers and automation rely on them. What a target does under the hood can change if the end result stays the same. The same goes for function names and other public surfaces
 - Support language versions from the oldest maintained version through the newest where possible. Drop versions that no longer receive maintenance (security updates, etc) and adopt new versions as early as is feasible
 - Keep a CHANGELOG for every project: `# CHANGELOG`, newest version first, one `## vX.Y.Z (YYYY-MM-DD)` heading per release, and one bullet per change starting with a present-tense verb (eg: "Adds", "Fixes", "Removes"). Clearly label breaking entries (eg: `BREAKING:`). Leave a blank line before the previous version's heading
+- Keep an `UPGRADE_GUIDE.md` with an "Upgrading from X.x to Y.0" section per major release, each breaking change under its own heading, and link that section from the major version's CHANGELOG entry
 - Prefer version tags or version numbers over commit SHAs for CI actions and dependencies (eg: `actions/checkout@v7`), since a SHA hides which version is being used. When a scanner flags actions that use a version instead of a SHA, leave those alerts as they are rather than switching to SHAs to silence them
