@@ -26,8 +26,7 @@
 - Use the Model, View, Controller (MVC) pattern, especially for frontend websites, layered as Routes -> Views/Actions -> Service -> Repo -> DB
 - Validate on both the frontend and the backend. Frontend validation skips the API call when the data is known to be bad, so the payload is only sent once it's valid. Backend validation is the source of truth, since tools like browser developer tools can defeat frontend validation
 - Make destructive commands (eg: cleanup or delete tools) do a dry run by default and require an explicit `-f/--force` flag before deleting anything
-- Let users of an HTTP client library subscribe to request and response hooks so they can log or inspect traffic without patching the client, and document the hooks in the README
-- Keep a library's runtime dependencies to the fewest possible (ideally one or two) and put all tooling in dev or test dependencies, so consumers don't inherit conflicts
+- Keep a library's runtime dependencies to the fewest possible and put all tooling in dev or test dependencies, so consumers don't inherit conflicts
 
 ## Classes
 
@@ -72,14 +71,11 @@
 - Don't enforce hard sentence-length limits; write as clearly as the content needs
 - Don't treat anchor links as a contract. They're generated from headings and change whenever a heading changes
 - Don't list versions that will drift in docs (eg: the Node version a project currently uses in a README). Decision records and comments explaining why a specific version is used can keep their version details
-- Lay out a library README as: title, badges (CI, coverage, package version), a one-line intro, then Install, Usage, Documentation, Support and Development sections, with a Testing subsection under Development that explains how the suite works and how to record tests
-- Generate API reference docs from docstrings with `just docs` and publish them to GitHub Pages from CI on the default branch, unless the language's package registry already hosts them (eg: pkg.go.dev)
 
 ## Error Handling
 
 - Let errors bubble up from functions so the calling code decides what to do with them
 - Don't let error handling obscure the logic
-- In an API client, raise one base error type with a subclass per HTTP error status (eg: bad request, unauthorized, not found, rate limit, server error, timeout), an "unknown" subclass for unmapped statuses, and a separate group for errors the library raises itself without a request
 
 ## Functions
 
@@ -126,7 +122,7 @@ def is_number_large(my_number, threshold = 100):
 - Put instance variables at the top of the file, not mixed in with public functions
 - Declare "main" functions first in a file so it reads top to bottom as it drills down
 - Keep vertical separation small: define variables and functions close to where they are used, not hundreds of lines apart
-- Keep project code in its own folder, apart from project config and documents. Use a top-level `src` folder unless the language's packaging convention says otherwise (eg: `lib/` for Ruby gems and Composer packages, the module root for Go)
+- Put projects in a top-level `src` folder so project config and documents live outside the project folder
 
 ## Naming
 
@@ -141,9 +137,7 @@ def is_number_large(my_number, threshold = 100):
 
 ## Project Tooling
 
-- Give every project a `justfile` with the same recipe names: `install`, `clean`, `lint`, `lint-fix`, `test`, `coverage`, `scan` (security scan) and `release`, plus `build` and `docs` when the project has a build step or generated docs. `lint` runs every linter and checker; `lint-fix` runs the fixers
-- Put a one-line comment above every just recipe saying what it does, and a line per parameter for recipes that take arguments (eg: `# tag = The associated tag title of the release`)
-- When the package manager has a script runner (eg: npm or Composer scripts), define the tool commands there and have the just recipes call them, so both entry points run the same thing
+- Put a one-line comment above every just recipe saying what it does
 
 ## Reviews
 
@@ -164,10 +158,8 @@ def is_number_large(my_number, threshold = 100):
 - Follow the shape of the existing tests and keep assertions simple. Don't assert response specifics and don't add dedicated tests for each variant of a param
 - Don't add tests for a change that only exposes params, unless precedent in the repo says otherwise
 - Don't add tests for changes that only tweak static data (eg: trimming a list of supported values in a metadata app). Not every incantation of the data needs its own test
-- Keep test fixtures and examples shared across sibling repos in one repo, pull it in as a git submodule, and have `just install` initialize it. Tests read fixtures from the submodule instead of copying them
-- Test code that calls an HTTP API by recording real responses to cassettes once and replaying them on every later run. A missing cassette records on the next run; re-record a cassette by deleting it. CI replays only, so it runs with placeholder credentials and makes no live calls
 - Scrub credentials and personal data from cassettes when they're recorded (eg: auth headers, keys, emails and phone numbers, replaced with a placeholder such as `<REDACTED>`), and still read every new or re-recorded cassette before committing it
-- Fail the coverage run when coverage drops below a set threshold. Set it close to current coverage (85-90% is typical) and raise it as coverage grows
+- Fail the coverage run when coverage drops below a set threshold. Set it close to current coverage and raise it as coverage grows
 
 ## Versioning
 
@@ -175,8 +167,6 @@ def is_number_large(my_number, threshold = 100):
 - Never put breaking changes in minor or patch releases, per semver. Changing how consumers use a field or API (eg: `bool` to `*bool`) is a breaking change and waits for a major release
 - For unversioned services, discuss any breaking change before making it and lean towards backwards compatibility. Always communicate breaking changes to end users
 - Don't rename existing `make` or `just` targets, since developers and automation rely on them. What a target does under the hood can change if the end result stays the same. The same goes for function names and other public surfaces
-- Support language versions from the oldest one already supported through the newest, and adopt new versions as early as is feasible. Dropping a version is a breaking change, so drop versions that no longer receive maintenance only in a major release. Test every supported version in a CI matrix
-- Keep a CHANGELOG for every project and clearly label breaking entries (eg: `BREAKING:`). Leave a blank line before the previous version's heading
-- Start the CHANGELOG with `# CHANGELOG`, newest version first, one `## vX.Y.Z (YYYY-MM-DD)` heading per release, and one bullet per change that starts with a present-tense verb (eg: "Adds", "Fixes", "Removes")
-- Keep an `UPGRADE_GUIDE.md` with an "Upgrading from X.x to Y.0" section per major release, each breaking change under its own heading, and link that section from the major version's CHANGELOG entry
-- Prefer version tags or version numbers over commit SHAs for CI actions and dependencies (eg: `actions/checkout@v7`), since a SHA hides which version is being used. When a scanner flags unpinned actions, leave those alerts as they are rather than pinning to SHAs to silence them
+- Support language versions from the oldest maintained version through the newest where possible. Drop versions that no longer receive maintenance (security updates, etc) and adopt new versions as early as is feasible
+- Keep a CHANGELOG for every project: `# CHANGELOG`, newest version first, one `## vX.Y.Z (YYYY-MM-DD)` heading per release, and one bullet per change starting with a present-tense verb (eg: "Adds", "Fixes", "Removes"). Clearly label breaking entries (eg: `BREAKING:`). Leave a blank line before the previous version's heading
+- Prefer version tags or version numbers over commit SHAs for CI actions and dependencies (eg: `actions/checkout@v7`), since a SHA hides which version is being used. When a scanner flags actions that use a version instead of a SHA, leave those alerts as they are rather than switching to SHAs to silence them
