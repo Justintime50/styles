@@ -14,6 +14,6 @@
 
 ## Styles
 
-- Run PHPStan over both source and tests
+- Run PHPStan at level 8 over both source and tests
 - Check for known vulnerable dependencies with `composer update --dry-run roave/security-advisories`
 - Mark repo-only files and folders (tests, CI config, tooling config, examples) `export-ignore` in `.gitattributes` so Composer `prefer-dist` installs ship only the library

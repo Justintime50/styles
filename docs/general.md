@@ -26,8 +26,8 @@
 - Use the Model, View, Controller (MVC) pattern, especially for frontend websites, layered as Routes -> Views/Actions -> Service -> Repo -> DB
 - Validate on both the frontend and the backend. Frontend validation skips the API call when the data is known to be bad, so the payload is only sent once it's valid. Backend validation is the source of truth, since tools like browser developer tools can defeat frontend validation
 - Make destructive commands (eg: cleanup or delete tools) do a dry run by default and require an explicit `-f/--force` flag before deleting anything
-- Keep a library's runtime dependencies to the fewest possible and put all tooling in dev or test dependencies, so consumers don't inherit conflicts
 - Let users of an HTTP client library subscribe to request and response hooks so they can log or inspect traffic without patching the client, and document the hooks in the README
+- Keep a library's runtime dependencies to the fewest possible and put all tooling in dev or test dependencies, so consumers don't inherit conflicts
 
 ## Classes
 
@@ -72,6 +72,7 @@
 - Don't enforce hard sentence-length limits; write as clearly as the content needs
 - Don't treat anchor links as a contract. They're generated from headings and change whenever a heading changes
 - Don't list versions that will drift in docs (eg: the Node version a project currently uses in a README). Decision records and comments explaining why a specific version is used can keep their version details
+- Lay out a library README as: title, badges (CI, coverage, package version), a one-line intro, then Install, Usage, Documentation, Support and Development sections, with a Testing subsection under Development that explains how the suite works and how to record tests
 - Generate API reference docs from docstrings and publish them to GitHub Pages, unless the language's package registry already hosts them (eg: pkg.go.dev)
 
 ## Error Handling
@@ -140,6 +141,7 @@ def is_number_large(my_number, threshold = 100):
 
 ## Project Tooling
 
+- When a project uses a justfile, use the same recipe names: `install`, `clean`, `lint`, `lint-fix`, `test`, `coverage`, `scan` (security scan) and `release`, plus `build` and `docs` when the project has a build step or generated docs. `lint` runs every linter and checker; `lint-fix` runs the fixers
 - Put a one-line comment above every just recipe saying what it does, and a line per parameter for recipes that take arguments (eg: `# tag = The associated tag title of the release`)
 
 ## Reviews
@@ -162,8 +164,9 @@ def is_number_large(my_number, threshold = 100):
 - Don't add tests for a change that only exposes params, unless precedent in the repo says otherwise
 - Don't add tests for changes that only tweak static data (eg: trimming a list of supported values in a metadata app). Not every incantation of the data needs its own test
 - Keep test fixtures and examples shared across sibling repos in one repo, pull it in as a git submodule, and have the install step initialize it. Tests read fixtures from the submodule instead of copying them
+- When a suite tests HTTP calls with cassettes, record real responses once and replay them on every later run. A missing cassette records on the next run; re-record a cassette by deleting it. CI replays only, so it runs with placeholder credentials and makes no live calls
 - Scrub credentials and personal data from cassettes when they're recorded (eg: auth headers, keys, emails and phone numbers, replaced with a placeholder such as `<REDACTED>`), and still read every new or re-recorded cassette before committing it
-- Fail the coverage run when coverage drops below a set threshold. Set it close to current coverage and raise it as coverage grows
+- Fail the coverage run when coverage drops below a set threshold. Set it close to current coverage (85-90% is typical) and raise it as coverage grows
 - Measure branch coverage where the coverage tool supports it
 
 ## Versioning
