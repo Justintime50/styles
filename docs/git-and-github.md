@@ -9,6 +9,7 @@
 - When a PR title references a ticket, keep the Conventional Commit type first and put the ticket key at the end (eg: `refactor!: upgrade to golangci-lint v2 (ABC-123)`, not `ABC-123: refactor!: ...`)
 - Never merge the default branch into a PR branch to update it. Rebase the PR branch onto the default branch instead, then force-push with lease
 - Keep structural moves (renames, reordering) in separate commits from content or logic changes so each is easy to review
+- Start `.gitattributes` with `* text=auto` and mark cassettes and generated docs `-diff` and `linguist-generated` so they stay out of diffs and language stats
 - Keep issues, PR descriptions and comments short. Say it with less when possible, and only add detail to explain edge cases, oddities or context that isn't readily available
 
 ## GitHub
@@ -19,8 +20,21 @@ These settings apply to my personal repos and the Shield Management and Golf Roc
 - Allow squash merges only, and automatically delete head branches after a merge
 - Leave branch protection and rulesets off. This is deliberate and applies to every repo for now
 - Keep pull requests open to everyone, so outside contributions are welcome. Repos meant only for me or with personal authorship (eg: `brain`, `styles`, my profile README) limit pull requests to collaborators only
-- Use the shared [composite-actions](https://github.com/Justintime50/composite-actions) `bootstrap-*` actions and `shell-lint` workflow, pinned to `@v1`, for CI setup and shell linting
+- Use the shared [composite-actions](https://github.com/Justintime50/composite-actions) `bootstrap-*` actions and `shell-lint` workflow at the `@v1` version tag for CI setup and shell linting
 - Default the workflow token (`GITHUB_TOKEN`) to read-only, and don't let it approve pull requests. A workflow that needs write access declares it with a `permissions:` block
 - Turn off Dependabot alerts and security updates
 - Turn on secret scanning and push protection. Private repos on the free plan can't enable them
 - Turn off wikis and projects. Issues are set per repo
+- Give each repo YAML issue forms for bug reports and feature requests (`.github/ISSUE_TEMPLATE/bug_report.yml`, `feature_request.yml`) and a `.github/PULL_REQUEST_TEMPLATE.md` with Description, Testing and Pull Request Type sections
+
+## CI
+
+- Run CI on pushes, on every pull request, and on manual dispatch (`workflow_dispatch`)
+- When a project uses a justfile, install `just` in CI and run the same recipes developers run locally (eg: `just install`, `just lint`, `just test`, `just coverage`) instead of calling tools directly in workflow steps
+- Split CI into a lint job that runs once on the newest language version and a test job that runs across a matrix of every supported version
+- Upload coverage reports and deploy docs only from the default branch (eg: `if: github.ref == 'refs/heads/main'`); pull requests still run the coverage check
+
+## Releases
+
+- Cut releases with a `just release <tag> <target>` recipe that wraps `gh release create`. For registries that need a push, publishing the release triggers a workflow that builds the package, publishes it and attaches the built artifacts (eg: Packagist and the Go proxy read the tag instead)
+- Publish from CI with the registry's trusted publishing (OIDC, `id-token: write`) instead of a long-lived token wherever the registry supports it
