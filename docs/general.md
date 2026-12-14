@@ -159,7 +159,7 @@ def is_number_large(my_number, threshold = 100):
 - Major releases may include breaking changes; document them as breaking
 - Never put breaking changes in minor or patch releases, per semver. Changing how consumers use a field or API (eg: `bool` to `*bool`) is a breaking change and waits for a major release
 - For unversioned services, discuss any breaking change before making it and lean towards backwards compatibility. Always communicate breaking changes to end users
-- Don't rename existing `make` or `just` targets, since developers and automation rely on them. What a target does under the hood can change if the end result stays the same. The same goes for function names and other public surfaces
+- Don't rename or remove existing `make` or `just` targets, since developers and automation rely on them. What a target does under the hood can change if the end result stays the same. The same goes for function names and other public surfaces outside a major release
 - Support language versions from the oldest maintained version through the newest where possible. Drop versions that no longer receive maintenance (security updates, etc) and adopt new versions as early as is feasible
 - Keep a CHANGELOG for every project and clearly label breaking entries (eg: `BREAKING:`). Leave a blank line before the previous version's heading
 - Don't pin CI actions or dependencies to commit SHAs. Use version tags or version numbers instead (eg: `actions/checkout@v7`). When a scanner flags unpinned actions, leave those alerts as they are rather than pinning to SHAs to silence them
