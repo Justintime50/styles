@@ -159,7 +159,6 @@ def is_number_large(my_number, threshold = 100):
 - Don't add tests for a change that only exposes params, unless precedent in the repo says otherwise
 - Don't add tests for changes that only tweak static data (eg: trimming a list of supported values in a metadata app). Not every incantation of the data needs its own test
 - Scrub credentials and personal data from cassettes when they're recorded (eg: auth headers, keys, emails and phone numbers, replaced with a placeholder such as `<REDACTED>`), and still read every new or re-recorded cassette before committing it
-- Fail the coverage run when coverage drops below a set threshold. Set it close to current coverage and raise it as coverage grows
 
 ## Versioning
 
