@@ -44,6 +44,7 @@
 - Use comments sparingly. Add one when the code can't express the intent on its own
 - Explain **why** in comments; the code should be self-documenting enough to show **what**. If a comment has to explain what the code does, the code probably needs refactoring
 - Write comments that will age well. They can live for years and hundreds of commits
+- Don't cite file paths, line numbers or commit shas in comments; they go stale fast. State the current behavior in one line and put the evidence in the PR description
 - Don't put ticket or Jira keys in code comments. They belong in the PR title and commits
 - Start comments that flag follow-up work with `TODO:` (eg: `TODO: Remove when X is released`) so they're easy to scan for and tell apart from comments that explain the code
 - Give examples only the truly necessary comments, and make each read clearly where it sits (eg: "Use the following, or ..." rather than a dangling "Or ..." before the first option)
