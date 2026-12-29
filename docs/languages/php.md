@@ -17,3 +17,5 @@
 - Run PHPStan at level 8 over both source and tests
 - Check for known vulnerable dependencies with `composer update --dry-run roave/security-advisories`
 - Mark repo-only files and folders (tests, CI config, tooling config, examples) `export-ignore` in `.gitattributes` so Composer `prefer-dist` installs ship only the library
+- Use native PHP types for function and method parameters and return values where compatible with inherited signatures and supported PHP versions
+- Omit `@param` and `@return` PHPDoc tags that only duplicate native types, and remove docblocks that become empty. Keep PHPDoc only when it adds information native types cannot express, such as array shapes or generics (`array<string, mixed>`, `list<string>`), `@throws`, meaningful descriptions, or PHPStan annotations (`@var`, `@template`, `@phpstan-*`)
