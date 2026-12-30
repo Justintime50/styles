@@ -153,7 +153,7 @@ def is_number_large(my_number, threshold = 100):
 ## Supported Language Versions
 
 - Support language versions from the oldest maintained version through the newest where possible. Drop versions that no longer receive maintenance (security updates, etc) and adopt new versions as early as is feasible
-  - Python and JavaScript libraries support officially supported language versions (currently Python `>=3.11` and Node `>=22`)
+  - Python, JavaScript and PHP libraries support officially supported language versions (currently Python `>=3.11`, Node `>=22` and PHP `>=8.3`)
   - Go libraries support ~2 years of releases (currently Go `>=1.24`, the last four releases) because Go's official two-release window is only ~10 months and Go's backwards-compatibility guarantee keeps maintenance low
   - Pin single-runtime packaged apps to their target runtime instead of widening CI to the library minimums. This applies to compiled binaries (eg: PyInstaller, Go CLIs) and Docker-packaged apps and actions
 
