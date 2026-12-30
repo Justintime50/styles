@@ -150,6 +150,13 @@ def is_number_large(my_number, threshold = 100):
 - Focus code reviews on breaking changes and undesired behavior the author may not have realized, not nitpicks. The goal is to ship working software
 - Avoid adding complexity to a change just to satisfy a nitpick
 
+## Supported Language Versions
+
+- Support language versions from the oldest maintained version through the newest where possible. Drop versions that no longer receive maintenance (security updates, etc) and adopt new versions as early as is feasible
+  - Python and JavaScript libraries support officially supported language versions (currently Python `>=3.11` and Node `>=22`)
+  - Go libraries support ~2 years of releases (currently Go `>=1.24`, the last four releases) because Go's official two-release window is only ~10 months and Go's backwards-compatibility guarantee keeps maintenance low
+  - Pin single-runtime packaged apps to their target runtime instead of widening CI to the library minimums. This applies to compiled binaries (eg: PyInstaller, Go CLIs) and Docker-packaged apps and actions
+
 ## Testing
 
 - Write clean tests that are:
@@ -176,10 +183,6 @@ def is_number_large(my_number, threshold = 100):
 - Never put breaking changes in minor or patch releases, per semver. Changing how consumers use a field or API (eg: `bool` to `*bool`) is a breaking change and waits for a major release
 - For unversioned services, discuss any breaking change before making it and lean towards backwards compatibility. Always communicate breaking changes to end users
 - Don't rename or remove existing `make` or `just` targets, since developers and automation rely on them. What a target does under the hood can change if the end result stays the same. The same goes for function names and other public surfaces outside a major release
-- Support language versions from the oldest maintained version through the newest where possible. Drop versions that no longer receive maintenance (security updates, etc) and adopt new versions as early as is feasible
-  - Python and JavaScript libraries support officially supported language versions (currently Python `>=3.11` and Node `>=22`)
-  - Go libraries support ~2 years of releases (currently Go `>=1.24`, the last four releases) because Go's official two-release window is only ~10 months and Go's backwards-compatibility guarantee keeps maintenance low
-  - Pin single-runtime packaged apps to their target runtime instead of widening CI to the library minimums. This applies to compiled binaries (eg: PyInstaller, Go CLIs) and Docker-packaged apps and actions
 - Keep a CHANGELOG for every project: `# CHANGELOG`, newest version first, one `## vX.Y.Z (YYYY-MM-DD)` heading per release, and one bullet per change starting with a present-tense verb (eg: "Adds", "Fixes", "Removes"). Clearly label breaking entries (eg: `BREAKING:`). Leave a blank line before the previous version's heading
 - Keep an `UPGRADE_GUIDE.md` with an "Upgrading from X.x to Y.0" section per major release, each breaking change under its own heading, and link that section from the major version's CHANGELOG entry
 - Prefer version tags or version numbers over commit SHAs for CI actions and dependencies (eg: `actions/checkout@v7`), since a SHA hides which version is being used. When a scanner flags actions that use a version instead of a SHA, leave those alerts as they are rather than switching to SHAs to silence them
