@@ -18,7 +18,8 @@ These settings apply to my personal repos and the Shield Management and Golf Roc
 
 - Use `main` as the default branch
 - Allow squash merges only, and automatically delete head branches after a merge
-- Leave branch protection and rulesets off. This is deliberate and applies to every repo for now
+- Protect `main` on active repos so changes go through pull requests: set `required_pull_request_reviews` with 0 required approving reviews so solo merges work, `enforce_admins: true`, `allow_force_pushes: false` and `allow_deletions: false`. GitHub Free limits branch protection to public repos
+  - Exceptions where direct pushes to `main` are intentional: automatically synced vaults, automated package/formula taps, directly synced dotfiles, and sandbox, practice or human-code repos
 - Keep pull requests open to everyone, so outside contributions are welcome. Repos meant only for me or with personal authorship (eg: `brain`, `styles`, my profile README) limit pull requests to collaborators only
 - Use the shared [composite-actions](https://github.com/Justintime50/composite-actions) `bootstrap-*` actions and `shell-lint` workflow at the `@v1` version tag for CI setup and shell linting
 - Default the workflow token (`GITHUB_TOKEN`) to read-only, and don't let it approve pull requests. A workflow that needs write access declares it with a `permissions:` block
