@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.14.0 (2026-12-29)
+
+- BREAKING: Bumps `justintime50/phpcs-short-scalar-types` to `^2.0.0`, which requires PHP 8.3 or newer
+
 ## v0.13.2 (2026-12-12)
 
 - Fixes `repository.url` casing to match the GitHub repository for npm provenance
