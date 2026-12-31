@@ -30,7 +30,7 @@ These settings apply to my personal repos and the Shield Management and Golf Roc
 
 ## CI
 
-- Scope CI `push` triggers to `main` alongside `pull_request` (and optional `workflow_dispatch`) so PR branches don't trigger duplicate CI runs; leave release, tag, and scheduled workflows untouched
+- Scope CI triggers to `push` on `main`, `pull_request`, and `workflow_dispatch` so PR branches don't trigger duplicate CI runs and CI can be run manually; leave release, tag, and scheduled workflows untouched
 - Use bare keys with no trailing `~` for null YAML triggers under `on:` (eg: `pull_request:` and `workflow_dispatch:`), never mixing bare `key:` with `key: ~`
 - When a project uses a justfile, install `just` in CI and run the same recipes developers run locally (eg: `just install`, `just lint`, `just test`, `just coverage`) instead of calling tools directly in workflow steps
 - Split CI into a lint job that runs once on the newest language version and a test job that runs across a matrix of every supported version
