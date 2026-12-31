@@ -30,7 +30,7 @@ These settings apply to my personal repos and the Shield Management and Golf Roc
 
 ## CI
 
-- Run CI on pushes, on every pull request, and on manual dispatch (`workflow_dispatch`)
+- Scope CI `push` triggers to `main` alongside `pull_request` (and optional `workflow_dispatch`) so PR branches don't trigger duplicate CI runs; leave release, tag, and scheduled workflows untouched
 - When a project uses a justfile, install `just` in CI and run the same recipes developers run locally (eg: `just install`, `just lint`, `just test`, `just coverage`) instead of calling tools directly in workflow steps
 - Split CI into a lint job that runs once on the newest language version and a test job that runs across a matrix of every supported version
 - Upload coverage reports and deploy docs only from the default branch (eg: `if: github.ref == 'refs/heads/main'`); pull requests still run the coverage check
